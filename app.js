@@ -1845,7 +1845,7 @@ function renderApps() {
         const links = [];
         if (app.cafebazaar) {
             links.push(`<button class="app-link app-link-bazaar" onclick="openExternalLink('${app.cafebazaar}')">
-                <img src="images/logo.png" alt="کافه‌بازار" class="bazaar-logo"> کافه‌بازار
+                <img src="images/logo.png" alt="باز کردن" class="bazaar-logo"> باز کردن
             </button>`);
         }
         if (app.website) {
