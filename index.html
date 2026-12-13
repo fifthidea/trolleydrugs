@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" id="metaThemeColor" content="#1a2b3c">
+    <meta name="description" content="چیدمان و راهنمای داروهای ترالی احیا - ویرایش هشتم وزارت بهداشت">
+    <title>ترالی احیا</title>
+    <link rel="stylesheet" href="style.css"></head>
+<body>
+
+<header class="app-header">
+    <div class="header-top">
+        <div class="brand">
+            <img src="images/nav.png" alt="Emergency Trolley" class="brand-nav-img">
+        </div>
+    </div>
+</header>
+
+<main class="app-content">
+
+    <!-- تب ۱: چیدمان کشوها -->
+    <section id="tab-layout" class="tab-view active">
+        <div class="segment-control">
+            <button class="segment-btn active" data-drawer="1">کشوی اول (۲۴ قلم)</button>
+            <button class="segment-btn" data-drawer="2">کشوی دوم (۱۶ قلم)</button>
+        </div>
+
+        <div class="drawer-legend">
+            <div class="legend-item">
+                <div class="legend-icon-wrap">
+                    <img src="images/legend_high.png" alt="" class="legend-icon-img" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+                    <i class="dot high-alert" style="display:none"></i>
+                </div>
+                هشدار بالا
+            </div>
+            <div class="legend-item">
+                <div class="legend-icon-wrap">
+                    <img src="images/legend_lasa.png" alt="" class="legend-icon-img" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+                    <i class="dot lasa" style="display:none"></i>
+                </div>
+                مشابه LASA
+            </div>
+            <div class="legend-item">
+                <div class="legend-icon-wrap">
+                    <img src="images/legend_fridge.png" alt="" class="legend-icon-img" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+                    <i class="dot fridge" style="display:none"></i>
+                </div>
+                یخچالی
+            </div>
+            <div class="legend-item">
+                <div class="legend-icon-wrap">
+                    <img src="images/star.png" alt="" class="legend-icon-img" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+                    <b class="cell-star" style="display:none;font-size:1rem;">٭</b>
+                </div>
+                مانیتورینگ قلبی
+            </div>
+        </div>
+
+        <!-- باکس جستجو -->
+        <div class="drawer-search-wrap">
+            <div class="drawer-search-box">
+                <svg class="drawer-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                <input type="search" id="drawerSearchInput" class="drawer-search-input"
+                       placeholder="جستجوی دارو..."
+                       autocomplete="off" autocorrect="off" spellcheck="false">
+                <button class="drawer-search-clear" id="drawerSearchClear" aria-label="پاک کردن">
+                    <img src="images/clean.png" alt="پاک کردن" class="search-clear-img">
+                </button>
+            </div>
+            <div id="drawerSearchResults" class="drawer-search-results" style="display:none;"></div>
+        </div>
+
+        <div class="drawer-box">
+            <div class="drawer-back-label">انتهای کشو (عقب ترالی)</div>
+            <div id="drawerGrid"></div>
+            <div class="drawer-front-label">جلوی کشو (ردیف اول — شروع شماره ۱ از راست)</div>
+        </div>
+    </section>
+
+    <!-- تب ۲: دوز احیا -->
+    <section id="tab-calc" class="tab-view">
+        <div class="calc-card">
+            <label for="patientWeight">وزن بیمار (کیلوگرم):</label>
+            <div class="weight-control">
+                <button type="button" class="w-btn" data-step="-5">-۵</button>
+                <input type="number" id="patientWeight" value="70" min="3" max="200">
+                <button type="button" class="w-btn" data-step="5">+۵</button>
+            </div>
+            <div class="quick-weights">
+                <button class="qw-btn" data-w="10">۱۰ kg</button>
+                <button class="qw-btn" data-w="25">۲۵ kg</button>
+                <button class="qw-btn" data-w="50">۵۰ kg</button>
+                <button class="qw-btn active" data-w="70">۷۰ kg</button>
+                <button class="qw-btn" data-w="90">۹۰ kg</button>
+            </div>
+        </div>
+        <div id="calcResults" class="calc-results"></div>
+    </section>
+
+    <!-- تب ۳: اپلیکیشن‌های پزشکی -->
+    <section id="tab-apps" class="tab-view">
+        <div class="apps-header">
+            <h2 class="apps-title">اپلیکیشن‌های پزشکی</h2>
+            <p class="apps-subtitle">ابزارهای کمکی پیشنهادی برای پرستاران و پزشکان</p>
+        </div>
+        <div id="appsList" class="apps-grid"></div>
+    </section>
+
+    <!-- تب ۴: تنظیمات -->
+    <section id="tab-settings" class="tab-view">
+        <div class="settings-header">
+            <h2 class="settings-title">تنظیمات</h2>
+        </div>
+
+        <div class="settings-group">
+            <div class="settings-group-title">نمایش</div>
+
+            <div class="settings-row">
+                <div class="settings-row-info">
+                    <div class="settings-row-label">حالت شب</div>
+                    <div class="settings-row-desc">تغییر تم روشن / تاریک</div>
+                </div>
+                <label class="theme-toggle settings-toggle">
+                    <input type="checkbox" id="themeCheckboxSettings">
+                    <span class="slider-theme">
+                        <span class="icons">
+                            <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <circle cx="12" cy="12" r="5"></circle>
+                                <line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line>
+                                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                                <line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line>
+                                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                            </svg>
+                            <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                            </svg>
+                        </span>
+                    </span>
+                </label>
+            </div>
+        </div>
+
+        <div class="settings-group">
+            <div class="settings-group-title">چیدمان کشو</div>
+
+            <div class="settings-row">
+                <div class="settings-row-info">
+                    <div class="settings-row-label">چیدمان ترالی (گرید)</div>
+                    <div class="settings-row-desc">نمایش ۵ ستونه مارپیچی</div>
+                </div>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="gridToggleSettings">
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+
+        <!-- بخش پریمیوم -->
+        <div class="settings-group premium-group" id="premiumSection">
+            <div class="settings-group-title">⭐ نسخه پریمیوم</div>
+
+            <!-- وضعیت: خریداری شده -->
+            <div class="premium-card premium-card-activated" id="premiumActivated" style="display:none;">
+                <div class="premium-activated-icon">✅</div>
+                <div class="premium-badge">نسخه پریمیوم فعال است</div>
+                <p class="premium-desc">از تمام امکانات ترالی اورژانس بهره‌مند هستید.</p>
+            </div>
+
+            <!-- وضعیت: خریداری نشده -->
+            <div class="premium-card" id="premiumNotActivated">
+                <div class="premium-features">
+                    <div class="premium-feature-item">🔓 دسترسی به تمامی داروهای ترالی اورژانس</div>
+                    <div class="premium-feature-item">💊 محاسبه دوز کامل برای تمام داروها</div>
+                    <div class="premium-feature-item">🔔 به‌روزرسانی‌های علمی آینده</div>
+                </div>
+                <button class="premium-btn" id="purchaseBtn" onclick="handlePurchase()">
+                    <span class="premium-btn-icon">🛒</span>
+                    <span>خرید نسخه پریمیوم</span>
+                </button>
+                <p class="premium-note">پرداخت امن از طریق کافه‌بازار</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- تب ۵: درباره ما -->
+    <section id="tab-about" class="tab-view">
+
+        <div class="about-card">
+            <div class="about-section-title">ناظر علمی</div>
+            <div class="about-person">
+                <div class="about-person-icon">
+                    <img src="images/about_supervisor.png" alt="ناظر علمی" class="about-person-img"
+                         onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+                    <span style="display:none;font-size:2rem;">👨‍⚕️</span>
+                </div>
+                <div>
+                    <div class="about-person-name">دکتر امیر سالاری</div>
+                    <div class="about-person-role">مدرس اورژانس و مراقبت‌های ویژه</div>
+                </div>
+            </div>
+            <div class="about-social-row">
+                <span class="about-social-name">ارتباط مستقیم</span>
+                <div class="about-social-links">
+                    <button class="about-social-btn btn-insta" onclick="openExternalLink('https://instagram.com/amirsalari2136')" aria-label="اینستاگرام دکتر سالاری">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                        اینستاگرام
+                    </button>
+                    <button class="about-social-btn btn-whatsapp" onclick="openExternalLink('https://wa.me/989124065510')" aria-label="واتس‌اپ دکتر سالاری">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                        واتس‌اپ
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="about-card">
+            <div class="about-section-title">طراح و توسعه‌دهنده</div>
+            <div class="about-person">
+                <div class="about-person-icon">
+                    <img src="images/about_developer.png" alt="توسعه‌دهنده" class="about-person-img"
+                         onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+                    <span style="display:none;font-size:2rem;">👨‍💻</span>
+                </div>
+                <div>
+                    <div class="about-person-name">توکل پیری</div>
+                    <div class="about-person-role">پرستار بیمارستان امام خمینی تهران</div>
+                </div>
+            </div>
+            <div class="about-social-row">
+                <span class="about-social-name">ارتباط مستقیم</span>
+                <div class="about-social-links">
+                    <button class="about-social-btn btn-insta" onclick="openExternalLink('https://instagram.com/MedMate_ir')" aria-label="اینستاگرام توکل پیری">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                        اینستاگرام
+                    </button>
+                    <button class="about-social-btn btn-whatsapp" onclick="openExternalLink('https://wa.me/989905415680')" aria-label="واتس‌اپ توکل پیری">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                        واتس‌اپ
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="about-card">
+            <div class="about-section-title">درباره اپلیکیشن</div>
+            <p class="about-desc">
+                این اپلیکیشن بر اساس دستورالعمل رسمی ترالی احیا ویرایش هشتم وزارت بهداشت، درمان و آموزش پزشکی ایران طراحی شده است.
+                هدف از طراحی این برنامه، کمک به پرستاران و تیم‌های احیا در شناسایی سریع داروها، مکان‌یابی آن‌ها در کشوهای ترالی و محاسبه دوز فوری بر اساس وزن بیمار است.
+            </p>
+        </div>
+
+        <div class="about-card about-disclaimer">
+            <div class="about-section-title">⚠️ سلب مسئولیت</div>
+            <p class="about-desc">
+                این اپلیکیشن صرفاً جهت آموزش و راهنمایی طراحی شده است. تمام تصمیمات بالینی باید توسط پزشک یا متخصص مجاز اتخاذ شود.
+            </p>
+        </div>
+    </section>
+
+</main>
+
+<div id="drugSheetBackdrop" class="modal-backdrop"></div>
+<div id="drugSheet" class="drug-modal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+        <div class="modal-titlebar">
+            <span class="modal-titlebar-label" id="modalTitleLabel">جزئیات دارو</span>
+            <button class="modal-close-btn" id="sheetCloseBtn" aria-label="بستن">
+                <img src="images/close.png" alt="بستن" class="modal-close-img">
+            </button>
+        </div>
+        <div id="sheetContent" class="modal-body"></div>
+    </div>
+</div>
+
+<nav class="bottom-nav">
+    <button class="nav-item active" data-target="tab-layout">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect>
+        </svg>
+        <span>کشوها</span>
+    </button>
+    <button class="nav-item" data-target="tab-calc">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M2 12h4l2.5-7 3.5 14 3-10 1.5 3H22"/>
+        </svg>
+        <span>دوز احیا</span>
+    </button>
+    <button class="nav-item" data-target="tab-apps">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+            <line x1="12" y1="18" x2="12.01" y2="18"></line>
+        </svg>
+        <span>اپ‌ها</span>
+    </button>
+    <button class="nav-item" data-target="tab-settings">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+        <span>تنظیمات</span>
+    </button>
+    <button class="nav-item" data-target="tab-about">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"></path>
+        </svg>
+        <span>درباره</span>
+    </button>
+</nav>
+
+<script src="app.js"></script>
+</body>
+</html>
