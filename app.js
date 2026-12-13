@@ -1813,25 +1813,19 @@ const MEDICAL_APPS = [
         name: "MedMate",
         desc: "اپلیکیشن محاسبات دارویی",
         img: "images/medmate.png",
-        cafebazaar: "https://cafebazaar.ir/app/ir.medmate.app?ref=share"
+        cafebazaar: "https://fifthidea.github.io/medmate"
     },
     {
         name: "Blood Gas Expert",
         desc: "تفسیر شریانی وریدی گازهای خون",
         img: "images/BGE.png",
-        cafebazaar: "https://cafebazaar.ir/app/ir.bloodgasexpert.pkg?ref=share"
+        cafebazaar: "https://fifthidea.github.io/bgexpert"
     },
     {
         name: "PediCalc",
         desc: "محاسبگر دوز دارویی کودکان",
         img: "images/Pedical.png",
-        cafebazaar: "https://cafebazaar.ir/app/ir.pedicalc.app"
-    },
-    {
-        name: "دانلود محصولات آموزشی پزشکی و پرستاری",
-        desc: "اسلاید، پوستر، کتاب، پادکست",
-        img: "images/learning.png",
-        website: "https://amirsalari.ir/product-category/educationalproductsdownload/"
+        cafebazaar: "https://fifthidea.github.io/pedicalc"
     }
 ];
 
