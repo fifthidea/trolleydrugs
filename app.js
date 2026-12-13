@@ -862,7 +862,7 @@ function isPremiumUser() {
         return Android.isPremium();
     }
     // در مرورگر معمولی (تست) — غیرپریمیوم
-    return false;
+    return true;
 }
 
 /**
