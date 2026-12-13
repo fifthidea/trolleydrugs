@@ -788,8 +788,7 @@ function initPremium() {
  * @returns {boolean}
  */
 function isLocked(drug) {
-    if (drug.id <= 3) return false;          // ۳ دارو رایگان
-    return !isPremiumUser();                  // بقیه نیاز به خرید دارند
+    return false;
 }
 
 /**
