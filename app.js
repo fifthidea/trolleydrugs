@@ -1822,7 +1822,7 @@ const MEDICAL_APPS = [
         cafebazaar: "https://fifthidea.github.io/bgexpert"
     },
     {
-        name: "TrolleyDrugs",
+        name: "PediCalc",
         desc: "محاسبگر دوز دارویی کودکان",
         img: "images/Pedical.png",
         cafebazaar: "https://fifthidea.github.io/trolleydrugs"
