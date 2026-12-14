@@ -70,6 +70,7 @@ const FILES = [
   "./images/drug_38.png",
   "./images/drug_39.png",
   "./images/drug_40.png",
+  "./images/logo.png",
   "./images/legend_fridge.png",
   "./images/legend_high.png",
   "./images/legend_lasa.png",
