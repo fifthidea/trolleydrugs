@@ -1825,7 +1825,7 @@ const MEDICAL_APPS = [
         name: "PediCalc",
         desc: "محاسبگر دوز دارویی کودکان",
         img: "images/Pedical.png",
-        cafebazaar: "https://fifthidea.github.io/trolleydrugs"
+        cafebazaar: "https://fifthidea.github.io/pedicalc"
     }
 ];
 
