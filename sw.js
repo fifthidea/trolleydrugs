@@ -1,8 +1,8 @@
 // trolleydrugs PWA service worker.
 // IMPORTANT: for every published app update, change BOTH CACHE_NAME and APP_VERSION.
 const CACHE_PREFIX = "trolleydrugs-pwa-";
-const CACHE_NAME = "trolleydrugs-pwa-v2";
-const APP_VERSION = "1.0.2";
+const CACHE_NAME = "trolleydrugs-pwa-v3";
+const APP_VERSION = "1.0.3";
 const META_CACHE_NAME = "trolleydrugs-meta";
 const ACTIVE_INFO_URL = new URL("__trolleydrugs_active_cache_info__", self.registration.scope).href;
 const CACHE_READY_URL = new URL("__trolleydrugs_cache_ready__", self.registration.scope).href;

@@ -1907,7 +1907,7 @@ window.addEventListener('beforeinstallprompt', (e) => {
 });
 
 // Keep this value synchronized with version.json and sw.js.
-const TROLLEYDRUGS_APP_VERSION = '1.0.2';
+const TROLLEYDRUGS_APP_VERSION = '1.0.3';
 const TROLLEYDRUGS_CACHE_PREFIX = 'trolleydrugs-pwa-';
 let trolleydrugsPwaRegistration = null;
 let trolleydrugsUpdateCheckRunning = false;
